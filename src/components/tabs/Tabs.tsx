@@ -5,6 +5,14 @@ import "./Tabs.css";
 
 export type TabsProps = ComponentPropsWithoutRef<typeof TabsPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const TabsRoot = forwardRef<ComponentRef<typeof TabsPrimitive.Root>, TabsProps>((props, ref) => (
+  <TabsPrimitive.Root ref={ref} {...props} />
+));
+
+TabsRoot.displayName = "Tabs";
+
 export type TabsSize = "sm" | "md";
 
 export interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.List> {
@@ -42,7 +50,7 @@ export const TabsContent = forwardRef<ComponentRef<typeof TabsPrimitive.Content>
 
 TabsContent.displayName = "Tabs.Content";
 
-export const Tabs = Object.assign(TabsPrimitive.Root, {
+export const Tabs = Object.assign(TabsRoot, {
   List: TabsList,
   Trigger: TabsTrigger,
   Content: TabsContent,

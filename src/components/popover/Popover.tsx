@@ -20,6 +20,12 @@ export type PopoverAlign = "start" | "center" | "end";
 
 export type PopoverProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const PopoverRoot = (props: PopoverProps) => <PopoverPrimitive.Root {...props} />;
+
+PopoverRoot.displayName = "Popover";
+
 export type PopoverTriggerProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Trigger>;
 
 export const PopoverTrigger = PopoverPrimitive.Trigger;
@@ -140,7 +146,7 @@ export const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescri
 
 PopoverDescription.displayName = "Popover.Description";
 
-export const Popover = Object.assign(PopoverPrimitive.Root, {
+export const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
   Content: PopoverContent,
   Title: PopoverTitle,

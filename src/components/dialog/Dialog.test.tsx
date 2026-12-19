@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { describe, expect, it, vi } from "vitest";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Button } from "../button/Button";
 import { Dialog } from "./Dialog";
 
@@ -163,6 +164,11 @@ describe("Dialog", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Open dialog" }));
     expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it("doesn't attach its parts onto Radix's Root", () => {
+    expect(Dialog).not.toBe(DialogPrimitive.Root);
+    expect(DialogPrimitive.Root).not.toHaveProperty("Content");
   });
 
   it("has no accessibility violations", async () => {

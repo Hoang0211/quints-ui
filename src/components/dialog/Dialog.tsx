@@ -11,6 +11,12 @@ import "./Dialog.css";
 
 export type DialogProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const DialogRoot = (props: DialogProps) => <DialogPrimitive.Root {...props} />;
+
+DialogRoot.displayName = "Dialog";
+
 export type DialogTriggerProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>;
 
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -104,7 +110,7 @@ export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
 
 DialogFooter.displayName = "Dialog.Footer";
 
-export const Dialog = Object.assign(DialogPrimitive.Root, {
+export const Dialog = Object.assign(DialogRoot, {
   Trigger: DialogTrigger,
   Content: DialogContent,
   Header: DialogHeader,

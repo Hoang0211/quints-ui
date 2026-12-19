@@ -1,8 +1,9 @@
-import type { ComponentProps } from "react";
+import { createRef, type ComponentProps } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { describe, expect, it, vi } from "vitest";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { Tabs } from "./Tabs";
 
 function renderTabs(props: Partial<ComponentProps<typeof Tabs>> = {}) {
@@ -95,6 +96,19 @@ describe("Tabs", () => {
       </Tabs>,
     );
     expect(screen.getByRole("tablist").className).toContain("q-tabs__list--sm");
+  });
+
+  it("forwards its ref and props to the root element", () => {
+    const ref = createRef<HTMLDivElement>();
+    renderTabs({ ref, className: "custom-tabs" });
+    expect(ref.current).toBeInstanceOf(HTMLDivElement);
+    expect(ref.current).toHaveClass("custom-tabs");
+    expect(ref.current).toContainElement(screen.getByRole("tablist"));
+  });
+
+  it("doesn't attach its parts onto Radix's Root", () => {
+    expect(Tabs).not.toBe(TabsPrimitive.Root);
+    expect(TabsPrimitive.Root).not.toHaveProperty("Content");
   });
 
   it("has no accessibility violations", async () => {

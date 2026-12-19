@@ -14,6 +14,12 @@ export type DropdownAlign = "start" | "center" | "end";
 
 export type DropdownProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const DropdownRoot = (props: DropdownProps) => <DropdownMenuPrimitive.Root {...props} />;
+
+DropdownRoot.displayName = "Dropdown";
+
 export type DropdownTriggerProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>;
 
 export const DropdownTrigger = DropdownMenuPrimitive.Trigger;
@@ -106,7 +112,7 @@ export const DropdownSeparator = forwardRef<
 
 DropdownSeparator.displayName = "Dropdown.Separator";
 
-export const Dropdown = Object.assign(DropdownMenuPrimitive.Root, {
+export const Dropdown = Object.assign(DropdownRoot, {
   Trigger: DropdownTrigger,
   Content: DropdownContent,
   Item: DropdownItem,
