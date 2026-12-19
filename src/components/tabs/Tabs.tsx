@@ -11,7 +11,7 @@ export interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimi
   size?: TabsSize;
 }
 
-const TabsList = forwardRef<ComponentRef<typeof TabsPrimitive.List>, TabsListProps>(
+export const TabsList = forwardRef<ComponentRef<typeof TabsPrimitive.List>, TabsListProps>(
   ({ size = "md", className, ...rest }, ref) => {
     const classes = cx("q-tabs__list", `q-tabs__list--${size}`, className);
     return <TabsPrimitive.List ref={ref} className={classes} {...rest} />;
@@ -22,7 +22,7 @@ TabsList.displayName = "Tabs.List";
 
 export type TabsTriggerProps = ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>;
 
-const TabsTrigger = forwardRef<ComponentRef<typeof TabsPrimitive.Trigger>, TabsTriggerProps>(
+export const TabsTrigger = forwardRef<ComponentRef<typeof TabsPrimitive.Trigger>, TabsTriggerProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-tabs__trigger", className);
     return <TabsPrimitive.Trigger ref={ref} className={classes} {...rest} />;
@@ -33,7 +33,7 @@ TabsTrigger.displayName = "Tabs.Trigger";
 
 export type TabsContentProps = ComponentPropsWithoutRef<typeof TabsPrimitive.Content>;
 
-const TabsContent = forwardRef<ComponentRef<typeof TabsPrimitive.Content>, TabsContentProps>(
+export const TabsContent = forwardRef<ComponentRef<typeof TabsPrimitive.Content>, TabsContentProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-tabs__content", className);
     return <TabsPrimitive.Content ref={ref} className={classes} {...rest} />;

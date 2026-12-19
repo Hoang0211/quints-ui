@@ -14,14 +14,17 @@ export type ToastVariant = "neutral" | "success" | "warning" | "alert" | "info";
 
 export type ToastProviderProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Provider>;
 
+export const ToastProvider = ToastPrimitive.Provider;
+
 export type ToastViewportProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Viewport>;
 
-const ToastViewport = forwardRef<ComponentRef<typeof ToastPrimitive.Viewport>, ToastViewportProps>(
-  ({ className, ...rest }, ref) => {
-    const classes = cx("q-toast__viewport", className);
-    return <ToastPrimitive.Viewport ref={ref} className={classes} {...rest} />;
-  },
-);
+export const ToastViewport = forwardRef<
+  ComponentRef<typeof ToastPrimitive.Viewport>,
+  ToastViewportProps
+>(({ className, ...rest }, ref) => {
+  const classes = cx("q-toast__viewport", className);
+  return <ToastPrimitive.Viewport ref={ref} className={classes} {...rest} />;
+});
 
 ToastViewport.displayName = "Toast.Viewport";
 
@@ -58,7 +61,7 @@ ToastRoot.displayName = "Toast";
 
 export type ToastTitleProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Title>;
 
-const ToastTitle = forwardRef<ComponentRef<typeof ToastPrimitive.Title>, ToastTitleProps>(
+export const ToastTitle = forwardRef<ComponentRef<typeof ToastPrimitive.Title>, ToastTitleProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-toast__title", className);
     return <ToastPrimitive.Title ref={ref} className={classes} {...rest} />;
@@ -69,7 +72,7 @@ ToastTitle.displayName = "Toast.Title";
 
 export type ToastDescriptionProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Description>;
 
-const ToastDescription = forwardRef<
+export const ToastDescription = forwardRef<
   ComponentRef<typeof ToastPrimitive.Description>,
   ToastDescriptionProps
 >(({ className, ...rest }, ref) => {
@@ -81,7 +84,7 @@ ToastDescription.displayName = "Toast.Description";
 
 export type ToastActionProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Action>;
 
-const ToastAction = forwardRef<ComponentRef<typeof ToastPrimitive.Action>, ToastActionProps>(
+export const ToastAction = forwardRef<ComponentRef<typeof ToastPrimitive.Action>, ToastActionProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-toast__action", className);
     return <ToastPrimitive.Action ref={ref} className={classes} {...rest} />;
@@ -92,11 +95,13 @@ ToastAction.displayName = "Toast.Action";
 
 export type ToastCloseProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Close>;
 
+export const ToastClose = ToastPrimitive.Close;
+
 export const Toast = Object.assign(ToastRoot, {
-  Provider: ToastPrimitive.Provider,
+  Provider: ToastProvider,
   Viewport: ToastViewport,
   Title: ToastTitle,
   Description: ToastDescription,
   Action: ToastAction,
-  Close: ToastPrimitive.Close,
+  Close: ToastClose,
 });

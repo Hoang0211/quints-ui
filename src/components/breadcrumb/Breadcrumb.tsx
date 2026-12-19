@@ -59,7 +59,7 @@ BreadcrumbRoot.displayName = "Breadcrumb";
 
 export type BreadcrumbItemProps = HTMLAttributes<HTMLLIElement>;
 
-const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
+export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-breadcrumb__item", className);
     return <li ref={ref} className={classes} {...rest} />;
@@ -73,7 +73,7 @@ export interface BreadcrumbLinkProps extends AnchorHTMLAttributes<HTMLAnchorElem
   asChild?: boolean;
 }
 
-const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
+export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
   ({ asChild = false, className, ...rest }, ref) => {
     const classes = cx("q-breadcrumb__link", className);
     const Component = asChild ? Slot : "a";
@@ -85,7 +85,7 @@ BreadcrumbLink.displayName = "Breadcrumb.Link";
 
 export type BreadcrumbPageProps = HTMLAttributes<HTMLSpanElement>;
 
-const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
+export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-breadcrumb__page", className);
     return <span ref={ref} className={classes} aria-current="page" {...rest} />;
@@ -99,7 +99,7 @@ export interface BreadcrumbEllipsisProps extends HTMLAttributes<HTMLSpanElement>
   label?: string;
 }
 
-const BreadcrumbEllipsis = forwardRef<HTMLSpanElement, BreadcrumbEllipsisProps>(
+export const BreadcrumbEllipsis = forwardRef<HTMLSpanElement, BreadcrumbEllipsisProps>(
   ({ label = "More pages", className, ...rest }, ref) => {
     const classes = cx("q-breadcrumb__ellipsis", className);
     return (

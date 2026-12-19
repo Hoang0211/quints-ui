@@ -26,18 +26,19 @@ AccordionRoot.displayName = "Accordion";
 
 export type AccordionItemProps = ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>;
 
-const AccordionItem = forwardRef<ComponentRef<typeof AccordionPrimitive.Item>, AccordionItemProps>(
-  ({ className, ...rest }, ref) => {
-    const classes = cx("q-accordion__item", className);
-    return <AccordionPrimitive.Item ref={ref} className={classes} {...rest} />;
-  },
-);
+export const AccordionItem = forwardRef<
+  ComponentRef<typeof AccordionPrimitive.Item>,
+  AccordionItemProps
+>(({ className, ...rest }, ref) => {
+  const classes = cx("q-accordion__item", className);
+  return <AccordionPrimitive.Item ref={ref} className={classes} {...rest} />;
+});
 
 AccordionItem.displayName = "Accordion.Item";
 
 export type AccordionTriggerProps = ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>;
 
-const AccordionTrigger = forwardRef<
+export const AccordionTrigger = forwardRef<
   ComponentRef<typeof AccordionPrimitive.Trigger>,
   AccordionTriggerProps
 >(({ className, children, ...rest }, ref) => {
@@ -56,7 +57,7 @@ AccordionTrigger.displayName = "Accordion.Trigger";
 
 export type AccordionContentProps = ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>;
 
-const AccordionContent = forwardRef<
+export const AccordionContent = forwardRef<
   ComponentRef<typeof AccordionPrimitive.Content>,
   AccordionContentProps
 >(({ className, children, ...rest }, ref) => {

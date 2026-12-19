@@ -89,7 +89,7 @@ TableRoot.displayName = "Table";
 
 export type TableCaptionProps = HTMLAttributes<HTMLTableCaptionElement>;
 
-const TableCaption = forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
+export const TableCaption = forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
   ({ id: idProp, className, ...rest }, ref) => {
     const captionContext = useContext(TableCaptionContext);
     const id = idProp ?? captionContext?.defaultCaptionId;
@@ -103,7 +103,7 @@ TableCaption.displayName = "Table.Caption";
 
 export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>;
 
-const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(
+export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-table__header", className);
     return <thead ref={ref} className={classes} {...rest} />;
@@ -113,7 +113,7 @@ TableHeader.displayName = "Table.Header";
 
 export type TableBodyProps = HTMLAttributes<HTMLTableSectionElement>;
 
-const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
+export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-table__body", className);
     return <tbody ref={ref} className={classes} {...rest} />;
@@ -123,7 +123,7 @@ TableBody.displayName = "Table.Body";
 
 export type TableFooterProps = HTMLAttributes<HTMLTableSectionElement>;
 
-const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>(
+export const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-table__footer", className);
     return <tfoot ref={ref} className={classes} {...rest} />;
@@ -133,10 +133,12 @@ TableFooter.displayName = "Table.Footer";
 
 export type TableRowProps = HTMLAttributes<HTMLTableRowElement>;
 
-const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(({ className, ...rest }, ref) => {
-  const classes = cx("q-table__row", className);
-  return <tr ref={ref} className={classes} {...rest} />;
-});
+export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
+  ({ className, ...rest }, ref) => {
+    const classes = cx("q-table__row", className);
+    return <tr ref={ref} className={classes} {...rest} />;
+  },
+);
 TableRow.displayName = "Table.Row";
 
 export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
@@ -148,7 +150,7 @@ export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
 
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
 
-const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
+export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
   ({ sortDirection = "none", onSort, scope = "col", className, children, ...rest }, ref) => {
     const sortable = onSort !== undefined;
     const classes = cx("q-table__head", sortable && "q-table__head--sortable", className);
@@ -175,7 +177,7 @@ TableHead.displayName = "Table.Head";
 
 export type TableCellProps = TdHTMLAttributes<HTMLTableCellElement>;
 
-const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
+export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-table__cell", className);
     return <td ref={ref} className={classes} {...rest} />;
