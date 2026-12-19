@@ -27,6 +27,30 @@ The `quints-ui/style.css` import is required — component styles and design tok
 - **Forms**: TextField, Textarea, Checkbox, RadioGroup, Toggle, Select, DateTime
 - **Overlay & navigation**: Dialog, Tabs, Tooltip, Accordion, Dropdown, Popover, Toast, Breadcrumb
 
+Compound components expose their parts both as properties (`Card.Header`) and as named exports (`CardHeader`).
+
+## Next.js and React Server Components
+
+The package is marked `"use client"`, so its components can be imported directly into Server Components (e.g. Next.js App Router pages). There, use the named exports for compound component parts — a Server Component can't read `Card.Header` off a client component, but it can render `CardHeader`:
+
+```tsx
+// app/page.tsx: a Server Component
+import { Card, CardHeader, CardTitle, CardContent } from "quints-ui";
+
+export default function Page() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Server-rendered card</CardTitle>
+      </CardHeader>
+      <CardContent>No "use client" needed in this file.</CardContent>
+    </Card>
+  );
+}
+```
+
+Inside your own `"use client"` files, both forms work. As with any client component, passing functions (like `onClick`) or calling hooks (like `useToast`) still has to happen in a client file.
+
 ## Stack
 
 - **Language/UI**: React (18 & 19) + TypeScript

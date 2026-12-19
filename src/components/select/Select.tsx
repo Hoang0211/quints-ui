@@ -89,7 +89,7 @@ SelectRoot.displayName = "Select";
 
 export type SelectItemProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Item>;
 
-const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, SelectItemProps>(
+export const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, SelectItemProps>(
   ({ className, children, ...rest }, ref) => {
     const classes = cx("q-select__item", className);
     return (
@@ -107,7 +107,7 @@ SelectItem.displayName = "Select.Item";
 
 export type SelectGroupProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Group>;
 
-const SelectGroup = forwardRef<ComponentRef<typeof SelectPrimitive.Group>, SelectGroupProps>(
+export const SelectGroup = forwardRef<ComponentRef<typeof SelectPrimitive.Group>, SelectGroupProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-select__group", className);
     return <SelectPrimitive.Group ref={ref} className={classes} {...rest} />;
@@ -118,7 +118,7 @@ SelectGroup.displayName = "Select.Group";
 
 export type SelectGroupLabelProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Label>;
 
-const SelectGroupLabel = forwardRef<
+export const SelectGroupLabel = forwardRef<
   ComponentRef<typeof SelectPrimitive.Label>,
   SelectGroupLabelProps
 >(({ className, ...rest }, ref) => {

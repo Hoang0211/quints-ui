@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Button } from "../button/Button";
 import { Popover, type PopoverContentProps } from "./Popover";
 
@@ -266,6 +267,11 @@ describe("Popover", () => {
     expect(contentRef.current).toBeInstanceOf(HTMLDivElement);
     expect(titleRef.current).toBeInstanceOf(HTMLHeadingElement);
     expect(descriptionRef.current).toBeInstanceOf(HTMLParagraphElement);
+  });
+
+  it("doesn't attach its parts onto Radix's Root", () => {
+    expect(Popover).not.toBe(PopoverPrimitive.Root);
+    expect(PopoverPrimitive.Root).not.toHaveProperty("Content");
   });
 
   it("has no accessibility violations when open", async () => {

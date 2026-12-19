@@ -11,9 +11,19 @@ import "./Dialog.css";
 
 export type DialogProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const DialogRoot = (props: DialogProps) => <DialogPrimitive.Root {...props} />;
+
+DialogRoot.displayName = "Dialog";
+
 export type DialogTriggerProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>;
 
+export const DialogTrigger = DialogPrimitive.Trigger;
+
 export type DialogCloseProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Close>;
+
+export const DialogClose = DialogPrimitive.Close;
 
 export interface DialogContentProps extends ComponentPropsWithoutRef<
   typeof DialogPrimitive.Content
@@ -21,31 +31,32 @@ export interface DialogContentProps extends ComponentPropsWithoutRef<
   showCloseButton?: boolean;
 }
 
-const DialogContent = forwardRef<ComponentRef<typeof DialogPrimitive.Content>, DialogContentProps>(
-  ({ className, children, showCloseButton = true, ...rest }, ref) => {
-    const classes = cx("q-dialog__content", className);
+export const DialogContent = forwardRef<
+  ComponentRef<typeof DialogPrimitive.Content>,
+  DialogContentProps
+>(({ className, children, showCloseButton = true, ...rest }, ref) => {
+  const classes = cx("q-dialog__content", className);
 
-    return (
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="q-dialog__overlay" />
-        <DialogPrimitive.Content ref={ref} className={classes} {...rest}>
-          {children}
-          {showCloseButton && (
-            <DialogPrimitive.Close className="q-dialog__close" aria-label="Close">
-              <CloseIcon />
-            </DialogPrimitive.Close>
-          )}
-        </DialogPrimitive.Content>
-      </DialogPrimitive.Portal>
-    );
-  },
-);
+  return (
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay className="q-dialog__overlay" />
+      <DialogPrimitive.Content ref={ref} className={classes} {...rest}>
+        {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close className="q-dialog__close" aria-label="Close">
+            <CloseIcon />
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Content>
+    </DialogPrimitive.Portal>
+  );
+});
 
 DialogContent.displayName = "Dialog.Content";
 
 export type DialogHeaderProps = HTMLAttributes<HTMLDivElement>;
 
-const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
+export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-dialog__header", className);
     return <div ref={ref} className={classes} {...rest} />;
@@ -56,7 +67,7 @@ DialogHeader.displayName = "Dialog.Header";
 
 export type DialogTitleProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Title>;
 
-const DialogTitle = forwardRef<ComponentRef<typeof DialogPrimitive.Title>, DialogTitleProps>(
+export const DialogTitle = forwardRef<ComponentRef<typeof DialogPrimitive.Title>, DialogTitleProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-dialog__title", className);
     return <DialogPrimitive.Title ref={ref} className={classes} {...rest} />;
@@ -67,7 +78,7 @@ DialogTitle.displayName = "Dialog.Title";
 
 export type DialogDescriptionProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Description>;
 
-const DialogDescription = forwardRef<
+export const DialogDescription = forwardRef<
   ComponentRef<typeof DialogPrimitive.Description>,
   DialogDescriptionProps
 >(({ className, ...rest }, ref) => {
@@ -79,16 +90,18 @@ DialogDescription.displayName = "Dialog.Description";
 
 export type DialogBodyProps = HTMLAttributes<HTMLDivElement>;
 
-const DialogBody = forwardRef<HTMLDivElement, DialogBodyProps>(({ className, ...rest }, ref) => {
-  const classes = cx("q-dialog__body", className);
-  return <div ref={ref} className={classes} {...rest} />;
-});
+export const DialogBody = forwardRef<HTMLDivElement, DialogBodyProps>(
+  ({ className, ...rest }, ref) => {
+    const classes = cx("q-dialog__body", className);
+    return <div ref={ref} className={classes} {...rest} />;
+  },
+);
 
 DialogBody.displayName = "Dialog.Body";
 
 export type DialogFooterProps = HTMLAttributes<HTMLDivElement>;
 
-const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
+export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
   ({ className, ...rest }, ref) => {
     const classes = cx("q-dialog__footer", className);
     return <div ref={ref} className={classes} {...rest} />;
@@ -97,13 +110,13 @@ const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
 
 DialogFooter.displayName = "Dialog.Footer";
 
-export const Dialog = Object.assign(DialogPrimitive.Root, {
-  Trigger: DialogPrimitive.Trigger,
+export const Dialog = Object.assign(DialogRoot, {
+  Trigger: DialogTrigger,
   Content: DialogContent,
   Header: DialogHeader,
   Title: DialogTitle,
   Description: DialogDescription,
   Body: DialogBody,
   Footer: DialogFooter,
-  Close: DialogPrimitive.Close,
+  Close: DialogClose,
 });

@@ -14,7 +14,15 @@ export type DropdownAlign = "start" | "center" | "end";
 
 export type DropdownProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const DropdownRoot = (props: DropdownProps) => <DropdownMenuPrimitive.Root {...props} />;
+
+DropdownRoot.displayName = "Dropdown";
+
 export type DropdownTriggerProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>;
+
+export const DropdownTrigger = DropdownMenuPrimitive.Trigger;
 
 export interface DropdownContentProps extends ComponentPropsWithoutRef<
   typeof DropdownMenuPrimitive.Content
@@ -24,7 +32,7 @@ export interface DropdownContentProps extends ComponentPropsWithoutRef<
   align?: DropdownAlign;
 }
 
-const DropdownContent = forwardRef<
+export const DropdownContent = forwardRef<
   ComponentRef<typeof DropdownMenuPrimitive.Content>,
   DropdownContentProps
 >(({ size = "md", side = "bottom", align = "start", sideOffset = 4, className, ...rest }, ref) => {
@@ -53,33 +61,34 @@ export interface DropdownItemProps extends ComponentPropsWithoutRef<
   shortcut?: ReactNode;
 }
 
-const DropdownItem = forwardRef<ComponentRef<typeof DropdownMenuPrimitive.Item>, DropdownItemProps>(
-  ({ icon, shortcut, className, children, ...rest }, ref) => {
-    const classes = cx("q-dropdown__item", className);
+export const DropdownItem = forwardRef<
+  ComponentRef<typeof DropdownMenuPrimitive.Item>,
+  DropdownItemProps
+>(({ icon, shortcut, className, children, ...rest }, ref) => {
+  const classes = cx("q-dropdown__item", className);
 
-    return (
-      <DropdownMenuPrimitive.Item ref={ref} className={classes} {...rest}>
-        {icon && (
-          <span className="q-dropdown__item-icon" aria-hidden="true">
-            {icon}
-          </span>
-        )}
-        <span className="q-dropdown__item-label">{children}</span>
-        {shortcut && (
-          <span className="q-dropdown__item-shortcut" aria-hidden="true">
-            {shortcut}
-          </span>
-        )}
-      </DropdownMenuPrimitive.Item>
-    );
-  },
-);
+  return (
+    <DropdownMenuPrimitive.Item ref={ref} className={classes} {...rest}>
+      {icon && (
+        <span className="q-dropdown__item-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      <span className="q-dropdown__item-label">{children}</span>
+      {shortcut && (
+        <span className="q-dropdown__item-shortcut" aria-hidden="true">
+          {shortcut}
+        </span>
+      )}
+    </DropdownMenuPrimitive.Item>
+  );
+});
 
 DropdownItem.displayName = "Dropdown.Item";
 
 export type DropdownLabelProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>;
 
-const DropdownLabel = forwardRef<
+export const DropdownLabel = forwardRef<
   ComponentRef<typeof DropdownMenuPrimitive.Label>,
   DropdownLabelProps
 >(({ className, ...rest }, ref) => {
@@ -93,7 +102,7 @@ export type DropdownSeparatorProps = ComponentPropsWithoutRef<
   typeof DropdownMenuPrimitive.Separator
 >;
 
-const DropdownSeparator = forwardRef<
+export const DropdownSeparator = forwardRef<
   ComponentRef<typeof DropdownMenuPrimitive.Separator>,
   DropdownSeparatorProps
 >(({ className, ...rest }, ref) => {
@@ -103,8 +112,8 @@ const DropdownSeparator = forwardRef<
 
 DropdownSeparator.displayName = "Dropdown.Separator";
 
-export const Dropdown = Object.assign(DropdownMenuPrimitive.Root, {
-  Trigger: DropdownMenuPrimitive.Trigger,
+export const Dropdown = Object.assign(DropdownRoot, {
+  Trigger: DropdownTrigger,
   Content: DropdownContent,
   Item: DropdownItem,
   Label: DropdownLabel,

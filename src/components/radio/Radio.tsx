@@ -76,7 +76,7 @@ RadioGroupRoot.displayName = "RadioGroup";
 
 export type RadioGroupItemProps = ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>;
 
-const RadioGroupItem = forwardRef<
+export const RadioGroupItem = forwardRef<
   ComponentRef<typeof RadioGroupPrimitive.Item>,
   RadioGroupItemProps
 >(({ className, id, children, ...rest }, ref) => {

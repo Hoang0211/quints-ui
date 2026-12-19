@@ -20,9 +20,19 @@ export type PopoverAlign = "start" | "center" | "end";
 
 export type PopoverProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Root>;
 
+// A root of its own, so Object.assign below attaches the sub-components to
+// this component rather than onto Radix's exported Root.
+const PopoverRoot = (props: PopoverProps) => <PopoverPrimitive.Root {...props} />;
+
+PopoverRoot.displayName = "Popover";
+
 export type PopoverTriggerProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Trigger>;
 
+export const PopoverTrigger = PopoverPrimitive.Trigger;
+
 export type PopoverCloseProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Close>;
+
+export const PopoverClose = PopoverPrimitive.Close;
 
 // Radix Popover renders its content as role="dialog" but, unlike Dialog, has
 // no Title/Description primitives to name it. Title and Description register
@@ -45,7 +55,7 @@ export interface PopoverContentProps extends ComponentPropsWithoutRef<
   showCloseButton?: boolean;
 }
 
-const PopoverContent = forwardRef<
+export const PopoverContent = forwardRef<
   ComponentRef<typeof PopoverPrimitive.Content>,
   PopoverContentProps
 >(
@@ -108,7 +118,7 @@ PopoverContent.displayName = "Popover.Content";
 
 export type PopoverTitleProps = HTMLAttributes<HTMLHeadingElement>;
 
-const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(
+export const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(
   ({ className, ...rest }, ref) => {
     const labelContext = useContext(PopoverLabelContext);
     useRegisterId(labelContext?.setLabelledBy, labelContext?.titleId);
@@ -122,7 +132,7 @@ PopoverTitle.displayName = "Popover.Title";
 
 export type PopoverDescriptionProps = HTMLAttributes<HTMLParagraphElement>;
 
-const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionProps>(
+export const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionProps>(
   ({ className, ...rest }, ref) => {
     const labelContext = useContext(PopoverLabelContext);
     useRegisterId(labelContext?.setDescribedBy, labelContext?.descriptionId);
@@ -136,10 +146,10 @@ const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionPr
 
 PopoverDescription.displayName = "Popover.Description";
 
-export const Popover = Object.assign(PopoverPrimitive.Root, {
-  Trigger: PopoverPrimitive.Trigger,
+export const Popover = Object.assign(PopoverRoot, {
+  Trigger: PopoverTrigger,
   Content: PopoverContent,
   Title: PopoverTitle,
   Description: PopoverDescription,
-  Close: PopoverPrimitive.Close,
+  Close: PopoverClose,
 });

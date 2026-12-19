@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Dropdown, type DropdownContentProps } from "./Dropdown";
 
 // jsdom doesn't implement ResizeObserver, which Radix DropdownMenu's
@@ -195,6 +196,11 @@ describe("Dropdown", () => {
 
     expect(contentRef.current).toBeInstanceOf(HTMLDivElement);
     expect(itemRef.current).toBeInstanceOf(HTMLDivElement);
+  });
+
+  it("doesn't attach its parts onto Radix's Root", () => {
+    expect(Dropdown).not.toBe(DropdownMenuPrimitive.Root);
+    expect(DropdownMenuPrimitive.Root).not.toHaveProperty("Content");
   });
 
   it("has no accessibility violations when open", async () => {

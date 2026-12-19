@@ -9,7 +9,14 @@ export type { BadgeProps, BadgeVariant } from "./components/badge/Badge";
 export { Alert } from "./components/alert/Alert";
 export type { AlertProps, AlertVariant } from "./components/alert/Alert";
 
-export { Card } from "./components/card/Card";
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "./components/card/Card";
 export type {
   CardProps,
   CardVariant,
@@ -30,7 +37,7 @@ export type {
 export { DateTime } from "./components/date-time/DateTime";
 export type { DateTimeProps } from "./components/date-time/DateTime";
 
-export { RadioGroup } from "./components/radio/Radio";
+export { RadioGroup, RadioGroupItem } from "./components/radio/Radio";
 export type {
   RadioGroupProps,
   RadioGroupItemProps,
@@ -44,7 +51,7 @@ export type { CheckboxProps, CheckboxSize } from "./components/checkbox/Checkbox
 export { Toggle } from "./components/toggle/Toggle";
 export type { ToggleProps, ToggleSize, ToggleLabelPosition } from "./components/toggle/Toggle";
 
-export { Select } from "./components/select/Select";
+export { Select, SelectItem, SelectGroup, SelectGroupLabel } from "./components/select/Select";
 export type {
   SelectProps,
   SelectSize,
@@ -61,7 +68,17 @@ export type {
   TextareaResize,
 } from "./components/textarea/Textarea";
 
-export { Dialog } from "./components/dialog/Dialog";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogBody,
+  DialogFooter,
+  DialogClose,
+} from "./components/dialog/Dialog";
 export type {
   DialogProps,
   DialogTriggerProps,
@@ -74,7 +91,7 @@ export type {
   DialogFooterProps,
 } from "./components/dialog/Dialog";
 
-export { Tabs } from "./components/tabs/Tabs";
+export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/tabs/Tabs";
 export type {
   TabsProps,
   TabsSize,
@@ -86,7 +103,12 @@ export type {
 export { Tooltip } from "./components/tooltip/Tooltip";
 export type { TooltipProps, TooltipSide, TooltipAlign } from "./components/tooltip/Tooltip";
 
-export { Accordion } from "./components/accordion/Accordion";
+export {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "./components/accordion/Accordion";
 export type {
   AccordionProps,
   AccordionItemProps,
@@ -94,7 +116,14 @@ export type {
   AccordionContentProps,
 } from "./components/accordion/Accordion";
 
-export { Dropdown } from "./components/dropdown/Dropdown";
+export {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSeparator,
+} from "./components/dropdown/Dropdown";
 export type {
   DropdownProps,
   DropdownSize,
@@ -110,7 +139,13 @@ export type {
 export { Avatar } from "./components/avatar/Avatar";
 export type { AvatarProps, AvatarSize, AvatarShape } from "./components/avatar/Avatar";
 
-export { Breadcrumb } from "./components/breadcrumb/Breadcrumb";
+export {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbEllipsis,
+} from "./components/breadcrumb/Breadcrumb";
 export type {
   BreadcrumbProps,
   BreadcrumbSize,
@@ -120,7 +155,14 @@ export type {
   BreadcrumbEllipsisProps,
 } from "./components/breadcrumb/Breadcrumb";
 
-export { Popover } from "./components/popover/Popover";
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverTitle,
+  PopoverDescription,
+  PopoverClose,
+} from "./components/popover/Popover";
 export type {
   PopoverProps,
   PopoverSide,
@@ -147,7 +189,16 @@ export type {
   SkeletonAnimation,
 } from "./components/skeleton/Skeleton";
 
-export { Table } from "./components/table/Table";
+export {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "./components/table/Table";
 export type {
   TableProps,
   TableVariant,
@@ -168,7 +219,15 @@ export type {
   TablePaginationSize,
 } from "./components/table-pagination/TablePagination";
 
-export { Toast } from "./components/toast/Toast";
+export {
+  Toast,
+  ToastProvider,
+  ToastViewport,
+  ToastTitle,
+  ToastDescription,
+  ToastAction,
+  ToastClose,
+} from "./components/toast/Toast";
 export { Toaster } from "./components/toast/Toaster";
 export { useToast } from "./components/toast/useToast";
 export type {
