@@ -1,7 +1,7 @@
 {
   "name": "quints-ui",
   "author": "Hoang",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A React + TypeScript UI component library with CSS-custom-property based theming.",
   "repository": {
     "type": "git",
@@ -34,6 +34,7 @@
     "*.css"
   ],
   "scripts": {
+    "prepack": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "tsdown",
